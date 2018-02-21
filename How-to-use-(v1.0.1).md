@@ -1,4 +1,4 @@
-## Setup (v1.0.1はAWSのみ)
+## Setup
 
 ### 1. AWS アカウントを作成しましょう。
 
@@ -133,7 +133,7 @@ Default output format [None]:json
 # pip install . --upgrade
 ```
 
-## how to use
+## How to use
 
 基本的な使い方はGenomonPipelineと同様ですので、詳しくは本家ドキュメントを参照ください。
 
@@ -168,3 +168,4 @@ Ctrl−Cやエラーによりパイプラインが途中で止まってしまっ
  - 解析結果のマージ機能に未対応
  - 途中で止めて再開した時、すでに終了しているステージをスキップできない
 
+※ v1.0.1はAWSのみ対応です
