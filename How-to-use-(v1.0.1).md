@@ -133,7 +133,11 @@ Default output format [None]:json
 # pip install . --upgrade
 ```
 
-## command
+## how to use
+
+基本的な使い方はGenomonPipelineと同様ですので、詳しくは本家ドキュメントを参照ください。
+
+[Genomon-doc](http://genomon.readthedocs.io/ja/latest/)
 
 ```
 genomon_pipeline_cloud {解析タイプ (dna or rna)} \
@@ -150,3 +154,17 @@ $ genomon_pipeline_cloud dna \
     s3://${S3_BUCKET}/dna \
     ./example_conf/param_dna_awsub.cfg
 ```
+
+## 注意事項
+
+Ctrl−Cやエラーによりパイプラインが途中で止まってしまった場合、AWS上に解析途中のインスタンスが残ってしまうことがあります。そのままでは課金されてしまいますので、AWSコンソールからインスタンスを削除するようにしてください。
+
+## 制限事項
+
+開発中のため、以下内容で既存のGenomonPipeline (v2.5.3) との機能差があります。
+
+ - [bam_tofastq],[bam_import] タグに未対応
+ - コントロールパネルに未対応
+ - 解析結果のマージ機能に未対応
+ - 途中で止めて再開した時、すでに終了しているステージをスキップできない
+
