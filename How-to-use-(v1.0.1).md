@@ -128,7 +128,7 @@ Default output format [None]:json
  - awsub
 
 ```
-# wget https://github.com/otiai10/awsub/releases/download/v0.0.5/awsub.linux_amd64.tar.gz
+# wget https://github.com/otiai10/awsub/releases/download/v0.0.9/awsub.linux_amd64.tar.gz
 # mkdir ~/bin
 # tar -zxvf awsub.linux_amd64.tar.gz -C ~/bin
 ```
