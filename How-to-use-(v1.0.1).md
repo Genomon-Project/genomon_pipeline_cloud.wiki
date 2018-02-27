@@ -17,7 +17,7 @@ v1.0.1はAWSのみ対応です
 (※A) インスタンス起動時オプション
 
 > - セキュリティグループ … 22番ポートを開けてください。IPアドレスによるアクセス制限をかけるとより安心です。
-> - キーペア
+> - キーペア … 立ち上げたインスタンスは ssh ログインして使います。ログインに必要ですので、大切に保管してください。なお、Linux, Mac の場合、ダウンロードしたままではパーミッションの公開範囲でエラーになることがあります。以下のようにしてパーミッションを限定してください。 `chmod 400 {ダウンロードした秘密キー}`
 > - AMI … 我々は "Ubuntu Server 16.04 LTS (HVM), SSD Volume Type - ami-48630c2e" を使用しています
 
 (※B) output用のバケットについて
@@ -116,7 +116,7 @@ install /tmp/docker-machine /usr/local/bin/docker-machine
  - awscli
 
 ```
-# apt install -y python-pip
+# apt-get install -y python-pip
 # pip install awscli --upgrade
 # aws configure
 AWS Access Key ID [None]:(ダウンロードしたアクセスキーを入力)
