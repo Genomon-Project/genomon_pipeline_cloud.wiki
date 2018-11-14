@@ -2,7 +2,7 @@
 
 ### 1. AWS アカウントを作成
 
-v2.0.0 は Amazon Web Services (AWS) のみ対応です
+v2.0.1 は Amazon Web Services (AWS) のみ対応です
 
 ### 2. ターミナルを起動して必要なツールをインストール
 
