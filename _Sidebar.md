@@ -1,5 +1,11 @@
  - [Home](./)
  - How to use
+     * [v2.0.1](How-to-use-(v2.0.1))
+         + [Setup](How-to-use-(v2.0.1)#setup)
+         + [How to use](How-to-use-(v2.0.1)#how-to-use)
+         + [注意事項](How-to-use-(v2.0.1)#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)
+         + [AWS の設定オプション](How-to-use-(v2.0.1)#aws-%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3)
+         + [制限事項](How-to-use-(v2.0.1)#%E5%88%B6%E9%99%90%E4%BA%8B%E9%A0%85)
      * [v1.0.1](How-to-use-(v1.0.1))
          + [Setup](How-to-use-(v1.0.1)#setup-v101%E3%81%AFaws%E3%81%AE%E3%81%BF)
          + [How to use](How-to-use-(v1.0.1)#how-to-use)

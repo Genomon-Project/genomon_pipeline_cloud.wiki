@@ -1,22 +1,22 @@
 ## Setup
 
-## 1. AWS アカウントを作成しましょう
+### 1. AWS アカウントを作成
 
 v2.0.0 は Amazon Web Services (AWS) のみ対応です
 
-## 2. ターミナルを起動して必要なツールをインストール
+### 2. ターミナルを起動して必要なツールをインストール
 
 Mac や Linux の場合、OS 付属のターミナルをご使用ください。
 Windows の場合、cygwin もしくは Ubuntsu on Windows で動作することを確認しています。
 
-### 2.1 awscli
+#### 2.1 awscli
 
 awscli は AWS の操作をコマンドラインで出来るようにしたものです。
 インストールおよび設定の手順はこちらを参照してください。
 
 [AWS CLI のインストールと設定](https://qiita.com/aokad/items/88fe9312eea1c12ba8a2)
 
-### 2.2 ecsub
+#### 2.2 ecsub
 
 ecsub は AWS Elastic Container Service (ECS) を利用したタスクの作成と実行を1コマンドで利用可能にしたバッチジョブ実行エンジンです。
 Univa Grid Engine (UGE) における qsub の代わりに使用します。
@@ -43,8 +43,8 @@ ecsub をダウンロードしたディレクトリに example という名前�
 以下の手順で行います。
 
  - １）S3バケットを任意の名前で作成します
- - ２）`./examples/tasks-wordcount.tsv` の中の "ecsub-singapore" を１) で作成したバケット名に置き換えます
- - ３）１）で作成したバケットに example ディレクトリにある wordcount.py, hamlet.txt, kinglear.txt をコピーします。 `/examples/tasks-wordcount.tsv` で記載しているパスと同じになるように配置してください
+ - ２）./examples/tasks-wordcount.tsv の中の "ecsub-singapore" を１) で作成したバケット名に置き換えます
+ - ３）１）で作成したバケットに example ディレクトリにある wordcount.py, hamlet.txt, kinglear.txt をコピーします。 /examples/tasks-wordcount.tsv で記載しているパスと同じになるように配置してください
 
 ```
 $ cat examples/tasks-wordcount.tsv
@@ -70,7 +70,7 @@ ecsub submit \
 
 S3 バケットの output ディレクトリに hamlet-count.txt と kinglear-count.txt ができていれば成功です。
 
-### 2.3 genomon-pipeline-cloud
+#### 2.3 genomon-pipeline-cloud
 
 ecsub が動いたら、次に genomon-pipeline-cloud のインストールと環境設定を行います。
 
@@ -84,7 +84,7 @@ cd genomon_pipeline_cloud-0.2.1
 python setup.py build install
 ```
 
-次に解析に使用するリファレンスゲノムやシーケンスデータをS3にアップロードします。
+次に解析に使用するリファレンスゲノムやシーケンスデータを任意のS3バケットにアップロードします。
 
  - １）S3にリファレンスゲノムをおきます
      S3 リファレンスファイル用のバケットを作成し、リファレンス (https://genomon-portal.hgc.jp/data/_GRCh37.zip) をダウンロードして解凍してuploadします。
@@ -97,14 +97,18 @@ python setup.py build install
 
  - ３）シーケンスデータ (.fastq, ペアリードのみ) をS3 にアップロードします。
 
-アップロードしたデータのパスに合わせてパラメータ設定ファイルとサンプル設定ファイルを編集します。
+アップロードしたデータのパスに合わせて genomon-pipeline-cloud の設定ファイルを編集します。
+genomon-pipeline-cloud をダウンロードしたディレクトリに example_conf というディレクトリがあります。
+その中にパラメータ設定ファイル (*.cfg) とサンプル設定ファイル (*.csv) のテンプレートがありますので、編集して使用します。
 
- - ４）wget して解凍したディレクトリにある example_conf/param_dna_ecsub.cfg をエディタで開きます。
-    "s3://genomon-bucket/" を１）で作成したバケット名に置換します。
- - ５）example_conf/sample_dna.csv を開いて、３）でアップロードしたサンプルのパスになるよう編集します。
+ - ４）param_dna_ecsub.cfg をエディタで開き、"s3://genomon-bucket/" という記述を１）で作成したバケット名に置換します。
+ - ５）sample_dna.csv を開いて、３）でアップロードしたサンプルのパスになるよう編集します。基本的な記載方法は本家ドキュメントを参照してください
 
-設定が終わったら、[Quick Start](https://github.com/Genomon-Project/genomon_pipeline_cloud#quick-start) が動くはずです。
+    * [DNA サンプル設定ファイルについて](https://genomon.readthedocs.io/ja/latest/dna_sample_csv.html)
+    * [RNA サンプル設定ファイルについて](https://genomon.readthedocs.io/ja/latest/rna_sample_csv.html)
 
+設定が終わったら、[Quick Start](https://github.com/Genomon-Project/genomon_pipeline_cloud#quick-start) を動かして動作確認します。
+`${YOUR_BUCKET}/genomon_pipeline_cloud_test` ディレクトリに `paplot/sample_dna/paplot.tar.gz` ができていれば成功です。
 
 ## How to use
 

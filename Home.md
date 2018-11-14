@@ -14,4 +14,4 @@ Genomon Pipeline Cloud は 2018 年 11 月現在開発途中ですので、今�
 
 以前のバージョン
 
- - [最新 v1.0.1](How-to-use-(v1.0.1))
+ - [v1.0.1](How-to-use-(v1.0.1))
