@@ -72,7 +72,8 @@ S3 バケットの output ディレクトリに hamlet-count.txt と kinglear-co
 
 #### 2.3 genomon-pipeline-cloud
 
-ecsub が動いたら、次に genomon-pipeline-cloud のインストールと環境設定を行います。
+ecsub のテスト実行は成功しましたか？
+次は genomon-pipeline-cloud のインストールと環境設定を行います。
 
 以下の手順でインストールします。
 
