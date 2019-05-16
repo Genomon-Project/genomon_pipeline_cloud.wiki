@@ -2,21 +2,15 @@
 
 ### 1. AWS アカウントを作成
 
-v2.0.1 は Amazon Web Services (AWS) のみ対応です
+GenomonPipelineCloud-v0.3 はAWSのみ対応です
 
 ### 2. ターミナルを起動して必要なツールをインストール
 
 Mac や Linux の場合、OS 付属のターミナルをご使用ください。
 Windows の場合、cygwin もしくは Ubuntsu on Windows で動作することを確認しています。
 
-#### 2.1 awscli
 
-awscli は AWS の操作をコマンドラインで出来るようにしたものです。
-インストールおよび設定の手順はこちらを参照してください。
-
-[AWS CLI のインストールと設定](https://qiita.com/aokad/items/88fe9312eea1c12ba8a2)
-
-#### 2.2 ecsub
+#### 2.1 ecsub
 
 ecsub は AWS Elastic Container Service (ECS) を利用したタスクの作成と実行を1コマンドで利用可能にしたバッチジョブ実行エンジンです。
 Univa Grid Engine (UGE) における qsub の代わりに使用します。
@@ -25,9 +19,9 @@ Univa Grid Engine (UGE) における qsub の代わりに使用します。
 
 ```
 cd ~
-wget https://github.com/aokad/ecsub/archive/v0.0.4.zip
-unzip v0.0.4.zip
-cd ecsub-0.0.4
+wget https://github.com/aokad/ecsub/archive/v0.0.10.zip
+unzip v0.0.10.zip
+cd ecsub-0.0.10
 python setup.py build install
 ```
 
@@ -70,7 +64,7 @@ ecsub submit \
 
 S3 バケットの output ディレクトリに hamlet-count.txt と kinglear-count.txt ができていれば成功です。
 
-#### 2.3 genomon-pipeline-cloud
+#### 2.2 genomon-pipeline-cloud
 
 ecsub のテスト実行は成功しましたか？
 次は genomon-pipeline-cloud のインストールと環境設定を行います。
@@ -79,9 +73,9 @@ ecsub のテスト実行は成功しましたか？
 
 ```
 cd ~
-wget https://github.com/Genomon-Project/genomon_pipeline_cloud/archive/v0.2.1.zip
-unzip v0.2.1.zip
-cd genomon_pipeline_cloud-0.2.1
+wget https://github.com/Genomon-Project/genomon_pipeline_cloud/archive/v0.3.0.zip
+unzip v0.3.0.zip
+cd genomon_pipeline_cloud-0.3.0
 python setup.py build install
 ```
 
@@ -93,8 +87,8 @@ python setup.py build install
  - ２）レポート機能の設定ファイルを１）で作成したバケットにコピーします。
     レポート作成機能 (paplot) の設定ファイルは以下よりダウンロードできます
 
-    * [paplot-dna](./samples/2.0.1/paplot_dna.cfg)
-    * [paplot-rna](./samples/2.0.1/paplot_rna.cfg)
+    * [paplot-dna](./samples/3.0/paplot_dna.cfg)
+    * [paplot-rna](./samples/3.0/paplot_rna.cfg)
 
  - ３）シーケンスデータ (.fastq, ペアリードのみ) をS3 にアップロードします。
 

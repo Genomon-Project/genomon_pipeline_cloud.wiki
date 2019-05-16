@@ -2,7 +2,7 @@
 
 ### 1. AWS アカウントを作成しましょう
 
-v1.0.1はAWSのみ対応です
+GenomonPipelineCloud-v0.1 はAWSのみ対応です
 
 ### 2. AWSで以下を用意しましょう
 
