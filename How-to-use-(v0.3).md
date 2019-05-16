@@ -87,8 +87,8 @@ python setup.py build install
  - ２）レポート機能の設定ファイルを１）で作成したバケットにコピーします。
     レポート作成機能 (paplot) の設定ファイルは以下よりダウンロードできます
 
-    * [paplot-dna](./samples/3.0/paplot_dna.cfg)
-    * [paplot-rna](./samples/3.0/paplot_rna.cfg)
+    * [paplot-dna](./samples/0.3/paplot_dna.cfg)
+    * [paplot-rna](./samples/0.3/paplot_rna.cfg)
 
  - ３）シーケンスデータ (.fastq, ペアリードのみ) をS3 にアップロードします。
 
